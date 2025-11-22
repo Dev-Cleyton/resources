@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contato</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand"><a class="title" href="index.html">Meu Blog Minimalista</a></div>
+      <nav class="main-nav"><a href="index.html">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="form-box">
+      <h2>Contato</h2>
+      <input id="nomeContato" placeholder="Seu nome">
+      <input id="emailContato" placeholder="Seu e-mail">
+      <textarea id="mensagemContato" rows="5" placeholder="Mensagem"></textarea>
+      <button onclick="enviarContato()" class="btn">Enviar</button>
+      <p id="statusContato" class="muted"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><small>© <span id="ano5"></span></small></div></footer>
+
+  <script src="../static/script/script.js"></script>
+  <script>document.getElementById('ano5').textContent = new Date().getFullYear();</script>
+</body>
+</html>

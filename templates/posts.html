@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meu Blog Minimalista</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="../static/img/logo.png" alt="Logo" class="logo" onerror="this.style.display='none'">
+        <a class="title" href="index.html">Meu Blog Minimalista</a>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="posts.html">Postagens</a>
+        <a href="contato.html">Contato</a>
+        <a href="login.html" class="btn-small">Area do Autor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <h1>Ideias, projetos e aprendizados</h1>
+      <p>Um espaço minimalista para compartilhar textos, imagens e coisas que importam.</p>
+      <div class="hero-actions">
+        <a href="posts.html" class="btn">Ver postagens</a>
+        <a href="login.html" class="btn btn-outline">Entrar como autor</a>
+      </div>
+    </section>
+
+    <section class="preview-posts">
+      <h2>Últimos posts</h2>
+      <div id="preview-list" class="posts-grid"></div>
+      <p id="no-preview" class="muted">Nenhuma postagem ainda. Faça login e crie seu primeiro post.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="ano"></span> • Meu Blog Minimalista</small>
+    </div>
+  </footer>
+
+  <script src="../static/script/script.js"></script>
+  <script>
+    // preencher ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+    // Carregar preview de posts
+    document.addEventListener('DOMContentLoaded', ()=> {
+      if (typeof loadPreviewPosts === 'function') loadPreviewPosts();
+    });
+  </script>
+</body>
+</html>

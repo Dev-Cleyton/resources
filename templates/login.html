@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Área do Autor</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand"><a class="title" href="index.html">Meu Blog Minimalista</a></div>
+      <nav class="main-nav"><a href="index.html">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="form-box">
+      <h2>Entrar como Autor</h2>
+      <p class="muted">Senha do autor</p>
+      <input id="senha" type="password" placeholder="Senha" autocomplete="off">
+      <div style="display:flex;gap:8px;">
+        <button onclick="login()" class="btn">Entrar</button>
+        <button onclick="guestPreview()" class="btn btn-outline">Visualizar como visitante</button>
+      </div>
+      <p id="msgErro" class="erro"></p>
+      <p class="muted small">Senha padrão: <strong>1234</strong> (altere no script se desejar)</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><small>© <span id="ano3"></span></small></div></footer>
+
+  <script src="../static/script/script.js"></script>
+  <script>document.getElementById('ano3').textContent = new Date().getFullYear();</script>
+</body>
+</html>

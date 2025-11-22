@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel do Autor</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body onload="verificarLogin()">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand"><a class="title" href="index.html">Painel do Autor</a></div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="posts.html">Postagens</a>
+        <a href="#" onclick="logout()">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="form-box">
+      <h2>Criar / Editar Post</h2>
+
+      <input id="post-id" type="hidden">
+      <label for="titulo">Título</label>
+      <input id="titulo" type="text" placeholder="Título">
+
+      <label for="conteudo">Conteúdo</label>
+      <textarea id="conteudo" rows="6" placeholder="Escreva o conteúdo (suporta texto simples)"></textarea>
+
+      <label for="imagem">Imagem (opcional)</label>
+      <input id="imagem" type="file" accept="image/*">
+      <div id="preview-box" class="img-preview" style="display:none;">
+        <small>Pré-visualização:</small>
+        <img id="img-preview" alt="preview">
+        <button class="btn-outline" onclick="clearPreview()" type="button">Remover imagem</button>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button onclick="salvarPost()" class="btn">Salvar</button>
+        <button onclick="limparFormulario()" class="btn btn-outline">Limpar</button>
+      </div>
+
+      <p id="msgStatus" class="muted"></p>
+    </section>
+
+    <section style="margin-top:28px;">
+      <h2>Seus posts</h2>
+      <div id="dashboard-posts" class="posts-grid"></div>
+      <p id="no-dashboard-posts" class="muted">Você ainda não criou posts.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><small>© <span id="ano4"></span></small></div></footer>
+
+  <script src="../static/script/script.js"></script>
+  <script>document.getElementById('ano4').textContent = new Date().getFullYear();</script>
+</body>
+</html>
